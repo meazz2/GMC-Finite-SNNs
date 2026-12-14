@@ -1,0 +1,10 @@
+# Versions used for the five-dataset manuscript revision (CPU execution).
+numpy==1.26.4
+scipy==1.13.1
+pandas==2.2.2
+scikit-learn==1.4.2
+pyarrow==14.0.2
+Pillow==10.3.0
+matplotlib==3.8.4
+threadpoolctl==2.2.0
+torch==2.4.1
