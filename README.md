@@ -6,7 +6,7 @@ The repository contains dataset preparation, model training, controlled simulati
 
 ## Installation
 
-The code was checked with **Python 3.12 on CPU**. Package versions are pinned in [requirements.txt](requirements.txt).
+Package versions are pinned in [requirements.txt](requirements.txt).
 
 Create a virtual environment:
 
@@ -52,7 +52,7 @@ Run the complete pipeline, including dataset downloads and training:
 python run_simulations.py all
 ```
 
-The full pipeline is computationally expensive. Individual stages can be run by name or number, as described below.
+Individual stages can be run by name or number, as described below.
 
 ## Experiments
 
@@ -138,31 +138,3 @@ experiments/
     ...                    Dataset preparation and individual study modules
 ```
 
-## Generated files
-
-All generated files are written inside the repository directory.
-
-| Location | Contents |
-| --- | --- |
-| `data/` | Downloaded datasets and acquisition records |
-| `results_paper/datasets/` | Prepared original benchmark datasets |
-| `results_paper/models/` | MNIST, Fashion-MNIST, Optdigits, Concrete, and Energy models |
-| `results_classification/datasets/` | Prepared KMNIST and CIFAR-10 datasets |
-| `results_classification/models/` | KMNIST and CIFAR-10 models |
-| `results_classification/` | Classification selections, predictions, timings, stress tests, and transport results |
-| `results_sharpness_averaging/` | Sharpness, covariance, and depth-study records |
-| `results_networks/controlled/` | Controlled network experiments |
-| `results_networks/regression/` | Regression approximation evaluations |
-| `results_paper/simulations/` | Folded-Gaussian and Gaussian-product controls |
-
-Outputs include numerical CSV/JSON records, NumPy arrays, training checkpoints, and source/data hashes, depending on the study.
-
-## Reproducibility
-
-Run a fresh experiment in a clean checkout or extraction. The code records numerical settings and source hashes in protocol files, and several stages reuse completed outputs or reject incompatible settings. For a changed configuration, use a separate working copy and regenerate its downstream results.
-
-The launcher limits numerical-library threads to one. Run timing experiments without overlapping training or other compute-intensive jobs. Construction times and the configurations selected under the time cap can vary with hardware and software.
-
-Fresh runs train new parameter distributions. Matching historical results requires the same data, splits, training settings, seeds, and numerical environment.
-
-Validation of this source package included clean-extraction imports, numerical self-checks, exact-array comparisons against the original implementations for all five primary approximation families, a short training-parity check, and reduced-resolution runs of all ten scalar controls. The complete benchmark was not rerun solely to assemble this package.
